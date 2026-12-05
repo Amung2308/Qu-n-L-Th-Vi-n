@@ -41,8 +41,17 @@ int main() {
         for (int i = 0; i < soLuongSachNap; i++) {
             gocAVL = themAVL(gocAVL, dsSachNap[i]);
             gocBST = themBST(gocBST, dsSachNap[i]);
+            themDinh(doThiTheLoai, dsSachNap[i].isbn);
+            themTrie(gocTrie, dsSachNap[i].tenSach);
         }
-        cout << "Da nap " << soLuongSachNap << "\nsach tu file.";
+        for (int i = 0; i < soLuongSachNap; i++) {
+            for (int j = i + 1; j < soLuongSachNap; j++) {
+                if (dsSachNap[i].theLoai == dsSachNap[j].theLoai) {
+                    themCanh(doThiTheLoai, dsSachNap[i].isbn, dsSachNap[j].isbn);
+                }
+            }
+        }
+        cout << "Da nap " << soLuongSachNap << " sach tu file.";
     }
 	delete[] dsSachNap;
     DocGia dsDocGiaNap[SO_LUONG_TOI_DA];
@@ -51,7 +60,7 @@ int main() {
         for (int i = 0; i < soLuongDocGiaNap; i++) {
             themBam(bangDocGia, dsDocGiaNap[i]);
         }
-        cout << "Da nap " << soLuongDocGiaNap << " doc gia tu file.\n";
+        cout << "\nDa nap " << soLuongDocGiaNap << " doc gia tu file.";
     }
     bool dangChay = true;
     while (dangChay) {
@@ -61,7 +70,10 @@ int main() {
             bool oLaiMenuSach = true;
             while (oLaiMenuSach) {
                 int luaChon = hienThiMenuQuanLySach();
-                if (luaChon == 0) { oLaiMenuSach = false; break; }
+                if (luaChon == 0) { 
+                    oLaiMenuSach = false;
+                break;
+                }
                 if (luaChon == 1) {
                     Sach s;
                     cout << "Nhap ISBN: ";
@@ -90,7 +102,7 @@ int main() {
                         }
                     }
                     delete[] dsTamthoi;
-                    cout << "\nDa them sach: ";
+                    cout << "\nDa them sach: "<<s.tenSach;
                 }
                 else if (luaChon == 2) {
 					string isbnCanXoa;
@@ -98,6 +110,30 @@ int main() {
                     cin >> isbnCanXoa;
 					gocAVL = xoaAVL(gocAVL, isbnCanXoa);
                     cout << "\nDa xoa sach";
+                }
+                else if (luaChon == 3) {
+                    string isbn;
+                    cout << "Nhap ISBN sach can sua: ";
+                    cin >> isbn;
+                    NutAVL* ketqua = timAVL(gocAVL, isbn);
+                    if (ketqua == NULL) {
+                        cout << "\nKhong tim thay sach nay.";
+                    }
+                    else {
+                        cin.ignore();
+                        cout << "Ten sach hien tai: " << ketqua->thongTin.tenSach << ". Nhap ten moi: ";
+                        getline(cin, ketqua->thongTin.tenSach);
+                        cout << "Tac gia hien tai: " << ketqua->thongTin.tacGia << ". Nhap tac gia moi: ";
+                        getline(cin, ketqua->thongTin.tacGia);
+                        cout << "The loai hien tai: " << ketqua->thongTin.theLoai << ". Nhap the loai moi: ";
+                        getline(cin, ketqua->thongTin.theLoai);
+                        cout << "Nam xuat ban hien tai: " << ketqua->thongTin.namXuatBan << ". Nhap nam moi: ";
+                        cin >> ketqua->thongTin.namXuatBan;
+                        cout << "So luong hien tai: " << ketqua->thongTin.soLuong << ". Nhap so luong moi: ";
+                        cin >> ketqua->thongTin.soLuong;
+                        cin.ignore();
+                        cout << "\nDa cap nhat sach";
+                    }
                 }
                 else if (luaChon == 4) {
                     string isbn;
@@ -116,6 +152,13 @@ int main() {
                 }
                 else if (luaChon == 6) {
                     inThuTuBST(gocBST);
+                }
+                else if (luaChon == 7) {
+                    string tienTo;
+                    cin.ignore();
+                    cout << "Nhap tien to ten sach can tim: ";
+                    getline(cin, tienTo);
+                    goiYTrie(gocTrie, tienTo);
                 }
                 else {
                     cout << "\n[Dang phat trien]";
@@ -156,6 +199,33 @@ int main() {
                     cin >> cmndCanXoa;
                     if (xoaBam(bangDocGia, cmndCanXoa)) cout << "\nDa xoa ";
                     else cout << "\nKhong tim thay CMND nay ";
+                }
+                else if (luaChon == 3) {
+                    string cmnd;
+                    cout << "Nhap CMND doc gia can sua: ";
+                    cin >> cmnd;
+                    DocGia dgCu;
+                    if (!timBam(bangDocGia, cmnd, dgCu)) {
+                        cout << "Khong tim thay doc gia nay.\n";
+                    }
+                    else {
+                        DocGia dgMoi;
+                        dgMoi.cmnd = cmnd;
+                        cin.ignore();
+                        cout << "Ho ten hien tai: " << dgCu.hoTen << ". Nhap ho ten moi: ";
+                        getline(cin, dgMoi.hoTen);
+                        cout << "Email hien tai: " << dgCu.email << ". Nhap email moi: ";
+                        getline(cin, dgMoi.email);
+                        cout << "SDT hien tai: " << dgCu.sdt << ". Nhap SDT moi: ";
+                        getline(cin, dgMoi.sdt);
+                        cout << "Loai the hien tai: " << (int)dgCu.loaiThe << ". Nhap loai the moi (0=Sinh vien, 1=Giang vien, 2=VIP): ";
+                        int loai;
+                        cin >> loai;
+                        cin.ignore();
+                        dgMoi.loaiThe = (LoaiThe)loai;
+                        themBam(bangDocGia, dgMoi);
+                        cout << "\nDa cap nhat doc gia.";
+                    }
                 }
                 else if (luaChon == 4) {
                     string cmndCanTim;
@@ -288,7 +358,7 @@ int main() {
                     if (luaChon == 2) {
                         thongKeTop10SachMuonNhieuNhat(dauPhieu);
                     }else if(luaChon==3){
-                        thonKeTop10DocGiaMuonNhieuNhat(dauPhieu);
+                        thongKeTop10DocGiaMuonNhieuNhat(dauPhieu);
                     }
                     else {
                         cout << "\n[Dang phat trien]";
@@ -329,7 +399,6 @@ int main() {
         }
     }
     Sach* dsSachLuu = new Sach[SO_LUONG_TOI_DA];
-	delete[] dsSachNap;
     int soLuongSachLuu = 0;
     layTatCaSachAVL(gocAVL, dsSachLuu, soLuongSachLuu);
     ghiDanhSachSach("data/sach.dat", dsSachLuu, soLuongSachLuu);
@@ -340,7 +409,6 @@ int main() {
     ghiDanhSachDocGia("data/docgia.dat", dsDocGiaLuu, soLuongDocGiaLuu);
 	delete[] dsDocGiaLuu;
     cout << "Da luu " << soLuongSachLuu << " sach va " << soLuongDocGiaLuu << "\ndoc gia ra file.";
-    
     giaiPhongAVL(gocAVL);
     giaiPhongBST(gocBST);
     giaiPhongBam(bangDocGia);

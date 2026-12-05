@@ -13,7 +13,7 @@ PhieuMuon* timTheoMaPhieu(NutPhieu* dau, string maPhieu);
 int demPhieuDangMuon(NutPhieu* dau,string cmnd);
 void inPhieuDangMuon(NutPhieu* dau, string cmnd);
 void thongKeTop10SachMuonNhieuNhat(NutPhieu* dau);
-void thonKeTop10DocGiaMuonNhieuNhat(NutPhieu* dau);
+void thongKeTop10DocGiaMuonNhieuNhat(NutPhieu* dau);
 void inDanhSachPhieu(NutPhieu* dau);
 void giaiPhongDanhSachPhieu(NutPhieu* dau);
 

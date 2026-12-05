@@ -92,7 +92,7 @@ void thongKeTop10SachMuonNhieuNhat(NutPhieu* dau) {
     }
 }
 
-void thonKeTop10DocGiaMuonNhieuNhat(NutPhieu* dau) {
+void thongKeTop10DocGiaMuonNhieuNhat(NutPhieu* dau) {
     string dsCmnd[1000];
     int dsSoLuot[1000];
     int soLuongKhacNhau = 0;
