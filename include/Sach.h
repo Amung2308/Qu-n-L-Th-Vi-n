@@ -2,7 +2,6 @@
 #define SACH_H
 #include <string>
 using namespace std;
-
 struct Sach {
     string isbn;
     string tenSach;
@@ -11,5 +10,4 @@ struct Sach {
     int namXuatBan;
     int soLuong;
 };
-
 #endif

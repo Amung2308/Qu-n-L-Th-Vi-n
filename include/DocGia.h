@@ -2,9 +2,7 @@
 #define DOCGIA_H
 #include <string>
 using namespace std;
-
 enum LoaiThe { SINH_VIEN, GIANG_VIEN, VIP };
-
 struct DocGia {
     string cmnd;
     string hoTen;
@@ -12,5 +10,4 @@ struct DocGia {
     string sdt;
     LoaiThe loaiThe;
 };
-
 #endif

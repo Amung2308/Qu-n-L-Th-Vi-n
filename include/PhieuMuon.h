@@ -2,9 +2,7 @@
 #define PHIEUMUON_H
 #include <string>
 using namespace std;
-
 enum TrangThaiMuon { DANG_MUON, DA_TRA, QUA_HAN };
-
 struct PhieuMuon {
     string maPhieu;
     string cmndDocGia;
@@ -15,5 +13,4 @@ struct PhieuMuon {
     TrangThaiMuon trangThai;
     double tienPhat;
 };
-
 #endif
